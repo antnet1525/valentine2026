@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Question 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Palatino', serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe5f0 50%, #fff0f5 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            padding: 40px;
+            max-width: 600px;
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        h1 {
+            font-size: 3em;
+            color: #d4567e;
+            margin-bottom: 20px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.5em;
+            color: #b84567;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .message {
+            font-size: 1.2em;
+            color: #8b5a6d;
+            line-height: 1.8;
+            margin: 30px 0;
+        }
+
+        button {
+            font-family: 'Georgia', serif;
+            font-size: 1.1em;
+            padding: 15px 40px;
+            margin: 15px 10px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(212, 86, 126, 0.2);
+        }
+
+        .continue-btn {
+            background: linear-gradient(135deg, #ff9dbe 0%, #ff6b9d 100%);
+            color: white;
+        }
+
+        .continue-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 86, 126, 0.4);
+        }
+
+        .buttons-container {
+            margin-top: 50px;
+            position: relative;
+            height: 250px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #yesBtn {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff3d7f 100%);
+            color: white;
+            font-weight: bold;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-150%, -50%);
+            z-index: 2;
+        }
+
+        #noBtn {
+            background: linear-gradient(135deg, #e0e0e0 0%, #c0c0c0 100%);
+            color: #666;
+            transition: all 0.2s ease;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(50%, -50%);
+            z-index: 1;
+        }
+
+        #yesBtn:hover {
+            box-shadow: 0 6px 25px rgba(255, 61, 127, 0.5);
+        }
+
+        .warning-text {
+            color: #ff6b9d;
+            font-size: 1.1em;
+            margin-top: 20px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            position: absolute;
+            width: 100%;
+            top: -40px;
+            left: 0;
+        }
+
+        .warning-text.show {
+            opacity: 1;
+        }
+
+        .heart {
+            color: #ff6b9d;
+            font-size: 1.5em;
+            display: inline-block;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #ff6b9d;
+            animation: confetti-fall 3s linear;
+            pointer-events: none;
+            top: -20px;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .final-message {
+            font-size: 1.3em;
+            line-height: 1.8;
+            color: #8b5a6d;
+        }
+
+        .gift-hint {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 20px;
+            font-size: 1.1em;
+            color: #b84567;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2em; }
+            .subtitle { font-size: 1.2em; }
+            .message { font-size: 1em; }
+            button { font-size: 1em; padding: 12px 30px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background music -->
+    <audio id="bgMusic" loop>
+        <source src="valentine.mp3" type="audio/mpeg">
+    </audio>
+    
+    <div class="container">
+        <!-- Page 1: Landing -->
+        <div class="page active" id="page1">
+            <h1>hey princess <span class="heart">💕</span></h1>
+            <p class="message">i made this little thing for you</p>
+            <button class="continue-btn" onclick="goToPage(2)">what?</button>
+        </div>
+
+        <!-- Page 2: Build-up -->
+        <div class="page" id="page2">
+            <p class="message">no matter what happens,</p>
+            <p class="message">every day of my life is so much better with you in it</p>
+            <p class="message">and i really really love you</p>
+            <p class="message">so... with the soft scent of purple flowers in your room</p>
+            <p class="message">i have a question for you...</p>
+            <button class="continue-btn" onclick="goToPage(3)">okay...</button>
+        </div>
+
+        <!-- Page 3: The Question -->
+        <div class="page" id="page3">
+            <h1>Will you be my Valentine?</h1>
+            <div class="buttons-container">
+                <p class="warning-text" id="warningText"></p>
+                <button id="yesBtn" onclick="handleYes()">💗 Yes</button>
+                <button id="noBtn" onclick="handleNo()">💔 No</button>
+            </div>
+        </div>
+
+        <!-- Page 4: Success -->
+        <div class="page" id="page4">
+            <h1>Yay!!! <span class="heart">💖</span></h1>
+            <p class="final-message">i knew you'd pick yes ☺️☺️☺️</p>
+            <p class="final-message">i am genuinely the happiest person ever ❤️</p>
+            <div class="gift-hint">
+                hope you're ready for saturday :)
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let noClickCount = 0;
+        let yesBtn = document.getElementById('yesBtn');
+        let noBtn = document.getElementById('noBtn');
+        let warningText = document.getElementById('warningText');
+        let currentScale = 1;
+        let bgMusic = document.getElementById('bgMusic');
+
+        // Start music when page loads
+        window.addEventListener('load', () => {
+            bgMusic.volume = 0.5; // Medium volume (0.0 to 1.0)
+            bgMusic.play().catch(error => {
+                // If autoplay is blocked, play on first user interaction
+                document.body.addEventListener('click', () => {
+                    bgMusic.play();
+                }, { once: true });
+            });
+        });
+
+        function goToPage(pageNum) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById('page' + pageNum).classList.add('active');
+            
+            // Reset animation
+            document.querySelector('.container').style.animation = 'none';
+            setTimeout(() => {
+                document.querySelector('.container').style.animation = 'fadeIn 1s ease-in';
+            }, 10);
+        }
+
+        function handleNo() {
+            noClickCount++;
+            
+            // Phase 1: First resistance
+            if (noClickCount === 1) {
+                warningText.textContent = "oops did you misclick?";
+                warningText.classList.add('show');
+                currentScale = 1.5;
+                yesBtn.style.transform = `translate(-150%, -50%) scale(${currentScale})`;
+                yesBtn.style.fontSize = '1.2em';
+                moveNoButton();
+            }
+            
+            // Phase 2: Bigger!
+            else if (noClickCount === 2) {
+                warningText.textContent = "think u misclicked again 😭";
+                currentScale = 2.5;
+                yesBtn.style.transform = `translate(-150%, -50%) scale(${currentScale})`;
+                yesBtn.style.fontSize = '1.5em';
+                moveNoButton();
+            }
+            
+            // Phase 3: Much bigger!
+            else if (noClickCount === 3) {
+                warningText.textContent = "umm";
+                currentScale = 4;
+                yesBtn.style.transform = `translate(-150%, -50%) scale(${currentScale})`;
+                yesBtn.style.fontSize = '1.8em';
+                moveNoButton();
+            }
+            
+            // Phase 4: Emotional pivot + huge
+            else if (noClickCount === 4) {
+                warningText.textContent = "😭😭😭😭😭";
+                currentScale = 6;
+                yesBtn.style.transform = `translate(-150%, -50%) scale(${currentScale})`;
+                yesBtn.style.fontSize = '2em';
+                moveNoButton();
+            }
+            
+            // Phase 5: YES TAKES OVER THE ENTIRE SCREEN
+            else {
+                warningText.textContent = ":p";
+                currentScale = 10;
+                yesBtn.style.transform = `translate(-50%, -50%) scale(${currentScale})`;
+                yesBtn.style.fontSize = '2.5em';
+                yesBtn.style.left = '50%';
+                noBtn.style.display = 'none';
+                
+                // Add pulsing effect
+                yesBtn.style.animation = 'pulse 1s ease-in-out infinite';
+                
+                // Add keyframe animation dynamically
+                if (!document.getElementById('pulseAnimation')) {
+                    const style = document.createElement('style');
+                    style.id = 'pulseAnimation';
+                    style.textContent = `
+                        @keyframes pulse {
+                            0%, 100% { transform: translate(-50%, -50%) scale(${currentScale}); }
+                            50% { transform: translate(-50%, -50%) scale(${currentScale * 1.05}); }
+                        }
+                    `;
+                    document.head.appendChild(style);
+                }
+            }
+        }
+
+        function moveNoButton() {
+            // Hardcoded positions for each click
+            const positions = [
+                { x: 250, y: -80 },   // Click 1: top right
+                { x: -280, y: 150 },  // Click 2: bottom left
+                { x: -600, y: -200 },   // Click 3: bottom right
+                { x: 350, y: -100 }, // Click 4: top left
+            ];
+            
+            // Get position based on click count (cycle through if more than 4 clicks)
+            const posIndex = (noClickCount - 1) % positions.length;
+            const pos = positions[posIndex];
+            
+            noBtn.style.transform = `translate(calc(50% + ${pos.x}px), calc(-50% + ${pos.y}px))`;
+        }
+
+        function handleYes() {
+            // Hide buttons immediately
+            yesBtn.style.display = 'none';
+            noBtn.style.display = 'none';
+            warningText.style.display = 'none';
+            
+            // Stop any animations
+            yesBtn.style.animation = 'none';
+            
+            // Go to success page instantly
+            goToPage(4);
+            
+            // Start confetti after page transition
+            createConfetti();
+        }
+
+        function createConfetti() {
+            const colors = ['#ff6b9d', '#ff9dbe', '#ffc0d3', '#ffb6c1', '#ff69b4'];
+            
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    
+                    // Random horizontal position across the screen
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = '0s';
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    
+                    if (Math.random() > 0.5) {
+                        confetti.innerHTML = '❤️';
+                        confetti.style.background = 'transparent';
+                        confetti.style.fontSize = '20px';
+                    }
+                    
+                    document.body.appendChild(confetti);
+                    
+                    // Remove after animation completes
+                    setTimeout(() => {
+                        if (confetti && confetti.parentNode) {
+                            confetti.remove();
+                        }
+                    }, 3500);
+                }, i * 20);
+            }
+        }
+    </script>
+</body>
+</html>
